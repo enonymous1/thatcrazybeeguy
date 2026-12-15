@@ -162,10 +162,15 @@ def test_palette_contrast_aa():
         "dark": re.search(r'html\[data-theme="dark"\] \{(.*?)\}', css, re.S).group(1),
     }
     for theme, block in blocks.items():
-        vars_ = dict(re.findall(r"(--[a-z-]+):\s*(#[0-9a-f]{6});", block))
+        vars_ = dict(re.findall(r"(--[a-z0-9-]+):\s*(#[0-9a-f]{6});", block))
         for fg, bg in [
             ("--text", "--bg"),
             ("--text", "--surface"),
+            # Hero text sits on --surface-2 with --comb-line strokes;
+            # both are effective backgrounds and must stay AA.
+            ("--text", "--surface-2"),
+            ("--text", "--comb-line"),
+            ("--accent", "--surface-2"),
             ("--muted", "--bg"),
             ("--muted", "--surface"),
             ("--accent", "--bg"),
@@ -175,6 +180,46 @@ def test_palette_contrast_aa():
         ]:
             ratio = _contrast(vars_[fg], vars_[bg])
             assert ratio >= 4.5, (theme, fg, bg, round(ratio, 2))
+
+
+def test_hero_comb_geometry():
+    """Hero honeycomb must be a seamless pointy-top tiling.
+
+    Circumradius 32: hex width sqrt(3)*32, row spacing 48, alternate
+    rows offset half a hex width; tile is one hex wide, two rows tall,
+    with edge hexes repeated across the boundary. A wrong tile size or
+    offset is what made the first version read as broken scaffolding.
+    """
+    import math
+
+    home = (TEMPLATES / "home.html").read_text(encoding="utf-8")
+    pattern = re.search(r'<pattern id="comb" width="([\d.]+)" height="([\d.]+)"', home)
+    assert pattern, "comb pattern missing"
+    tile_w, tile_h = float(pattern.group(1)), float(pattern.group(2))
+    radius = 32.0
+    hex_w = math.sqrt(3) * radius
+    assert tile_w == pytest.approx(hex_w, abs=0.01)
+    assert tile_h == pytest.approx(3 * radius, abs=0.01)
+
+    polygons = re.findall(r'<polygon points="([^"]+)"/>', home)
+    assert len(polygons) == 5
+    centers = set()
+    for points_attr in polygons:
+        points = [tuple(float(n) for n in pair.split(",")) for pair in points_attr.split()]
+        assert len(points) == 6
+        cx = sum(p[0] for p in points) / 6
+        cy = sum(p[1] for p in points) / 6
+        centers.add((round(cx, 3), round(cy, 3)))
+        for x, y in points:
+            assert math.hypot(x - cx, y - cy) == pytest.approx(radius, abs=0.01)
+    half = round(hex_w / 2, 3)
+    assert centers == {
+        (0.0, 0.0),
+        (round(hex_w, 3), 0.0),
+        (half, 48.0),
+        (0.0, 96.0),
+        (round(hex_w, 3), 96.0),
+    }
 
 
 def test_freeze_build(tmp_path):

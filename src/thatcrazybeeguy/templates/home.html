@@ -1,20 +1,25 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
-  <svg class="hero-comb" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice"
-       aria-hidden="true">
+  {# Seamless pointy-top honeycomb: circumradius 32, hex width
+     sqrt(3)*32 = 55.426, row spacing 48, alternate rows offset half a
+     hex width. Tile is one hex wide and two rows tall; edge hexes are
+     repeated across the tile boundary so neighbours share edges with
+     no seams at any viewport width. No viewBox: pattern units are CSS
+     pixels, so hex size is fixed instead of scaling with the hero. #}
+  <svg class="hero-comb" aria-hidden="true">
     <defs>
-      <pattern id="comb" width="56" height="97" patternUnits="userSpaceOnUse">
-        <g fill="none" stroke-width="2">
-          <polygon points="28,2 54,17 54,47 28,62 2,47 2,17"/>
-          <polygon points="28,50 54,65 54,95 28,110 2,95 2,65"
-                   transform="translate(0,-48)"/>
-          <polygon points="0,50 26,65 26,95 0,110 -26,95 -26,65"
-                   transform="translate(28,0)"/>
+      <pattern id="comb" width="55.426" height="96" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke-width="1.5">
+          <polygon points="0,-32 27.713,-16 27.713,16 0,32 -27.713,16 -27.713,-16"/>
+          <polygon points="55.426,-32 83.139,-16 83.139,16 55.426,32 27.713,16 27.713,-16"/>
+          <polygon points="27.713,16 55.426,32 55.426,64 27.713,80 0,64 0,32"/>
+          <polygon points="0,64 27.713,80 27.713,112 0,128 -27.713,112 -27.713,80"/>
+          <polygon points="55.426,64 83.139,80 83.139,112 55.426,128 27.713,112 27.713,80"/>
         </g>
       </pattern>
     </defs>
-    <rect width="600" height="320" fill="url(#comb)"/>
+    <rect width="100%" height="100%" fill="url(#comb)"/>
   </svg>
   <div class="wrap hero-inner">
     <p class="eyebrow">Bee healthy!</p>

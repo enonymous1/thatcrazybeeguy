@@ -6,7 +6,7 @@ Springfield, Ohio. Flask + Jinja2, frozen to a static site with
 Frozen-Flask. No external requests: visuals are inline SVG/CSS, fonts are
 system fonts.
 
-**Status: v0.2.0 preview, prepped for a GitHub Pages demonstration.**
+**Status: v0.2.1 preview, prepped for a GitHub Pages demonstration.**
 Home and Bees & Pre-Order are fully built; Shop, Services, Learn, and
 About & Contact are real but lightweight. Every page carries a preview
 banner: prices in `data/catalog.yaml` are drafts pending Jim's
