@@ -1,0 +1,115 @@
+# Single price truth for the whole site. Templates must render prices from
+# here only (guard-tested: no price literals in templates).
+#
+# STATUS: DRAFT / UNCONFIRMED. Prices below are best-known from the
+# 2026-12-15 audit of the live Wix site and must be confirmed by Jim Lyons
+# before anything goes live. Known conflicts at audit time:
+#   - Starter kit: $100 (blog) vs $135 (2026 PDF form) vs $139 (shop).
+#     Draft uses the shop price, $139.
+#   - 4-box pine hive: $289.99 (blog) vs $299 (PDF + shop). Draft uses $299.
+prices_confirmed: false
+season: "Spring 2027"
+deposit_fraction: 0.5
+currency: USD
+
+products:
+  - id: nuc-5-frame
+    name: "5-frame nuc"
+    category: bees
+    price: 189
+    unit: "each"
+    fulfillment: pickup-only
+    deposit: true
+    best_seller: true
+    blurb: >-
+      Starter colony in a plastic nuc box: 3 frames of drawn brood plus
+      2 frames mixed pollen, honey, and brood. Pickup only — bees are
+      never shipped.
+  - id: package-3lb
+    name: "3 lb package of bees"
+    category: bees
+    price: 129
+    unit: "each"
+    fulfillment: pickup-only
+    deposit: true
+    best_seller: true
+    blurb: >-
+      Three pounds of bees with a mated queen, made up fresh for spring
+      pickup. Supply is limited and orders are filled in the order
+      deposits are received.
+  - id: starter-kit
+    name: "Basic starter kit"
+    category: equipment
+    price: 139
+    unit: "per kit"
+    fulfillment: pickup-or-ship
+    deposit: false
+    best_seller: true
+    blurb: >-
+      Smoker, bee suit, bee brush, gloves, frame grip, frame holder,
+      hive tool, and queen clip — the basics for your first hive.
+  - id: hive-4-box-pine
+    name: "4-box complete 10-frame pine hive"
+    category: hives
+    price: 299
+    unit: "each"
+    fulfillment: pickup-or-ship
+    deposit: false
+    best_seller: true
+    blurb: >-
+      Two deep boxes, two medium boxes, screen bottom board, inner cover,
+      and telescoping cover. Ready for bees.
+  - id: hive-2-box
+    name: "2-box 10-frame hive"
+    category: hives
+    price: 199
+    unit: "each"
+    fulfillment: pickup-or-ship
+    deposit: false
+    best_seller: false
+    blurb: "A compact two-box start for a new colony."
+  - id: hive-log-cabin
+    name: "Log cabin hive"
+    category: hives
+    price: 395
+    unit: "each"
+    fulfillment: pickup
+    deposit: false
+    best_seller: false
+    blurb: "A distinctive log-cabin-style hive for the yard."
+  - id: hive-observation
+    name: "9-deep observation hive"
+    category: hives
+    price: 159
+    unit: "each"
+    fulfillment: pickup
+    deposit: false
+    best_seller: false
+    blurb: "Watch the colony work behind glass — great for learning."
+  - id: extractor-4-frame-electric
+    name: "4-frame electric extractor"
+    category: extractors
+    price: 345
+    unit: "each"
+    fulfillment: pickup-or-ship
+    deposit: false
+    best_seller: false
+    blurb: "Electric extractor sized for a small apiary's harvest."
+  - id: extractor-3-frame-manual
+    name: "3-frame manual extractor"
+    category: extractors
+    price: 375
+    unit: "each"
+    fulfillment: pickup-or-ship
+    deposit: false
+    best_seller: false
+    blurb: "Hand-crank extractor for your first honey harvest."
+  - id: extractor-6-frame-electric
+    name: "6-frame electric extractor"
+    category: extractors
+    price: 475
+    unit: "each"
+    fulfillment: pickup-or-ship
+    deposit: false
+    best_seller: false
+    blurb: "Electric extractor for a growing number of hives."

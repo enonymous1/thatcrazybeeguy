@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap section page-head">
+  <p class="eyebrow">Learn</p>
+  <h1>Beekeeping, without the guesswork</h1>
+  <p class="lede">
+    Guides from the apiary: choosing a hive, surviving your first season,
+    catching swarms, and keeping colonies healthy in Ohio weather. The
+    full article library moves here at launch; start with the essentials
+    below.
+  </p>
+</section>
+
+<section class="wrap section">
+  <div class="cards">
+    <article class="card">
+      <h2>Starting your first hive</h2>
+      <p>
+        Hive, bees, suit, smoker, tools &mdash; what a first setup really
+        includes, what can wait, and why reserving bees early matters
+        more than buying gear early.
+      </p>
+      <p><a href="/bees-preorder/">See spring bees</a> &middot;
+         <a href="/shop/#starter-kit">See the starter kit</a></p>
+    </article>
+    <article class="card" id="queen-rearing">
+      <h2>Queen rearing</h2>
+      <p>
+        How queens are raised, what makes a good one, and when requeening
+        fixes a colony versus when it just postpones a problem.
+      </p>
+    </article>
+    <article class="card">
+      <h2>Swarm season</h2>
+      <p>
+        Why colonies swarm, how bait hives and 3-B&rsquo;s swarm lure
+        work, and what to do in the first hour after you spot a cluster.
+      </p>
+      <p><a href="/services/#removal">Need a swarm caught?</a></p>
+    </article>
+    <article class="card">
+      <h2>Colony health</h2>
+      <p>
+        Mites, beetles, feeding, and winter preparation &mdash; the
+        unglamorous work that decides whether a hive sees spring.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Ask a beekeeper</h2>
+  <p>
+    Stuck on something the guides don&rsquo;t cover? That&rsquo;s normal,
+    and it&rsquo;s what the phone is for:
+    <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>.
+    Getting you to help the bees is the whole idea.
+  </p>
+</section>
+{% endblock %}

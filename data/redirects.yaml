@@ -1,0 +1,30 @@
+# Old Wix URL -> new site path, for cutover 301s. Targets are guard-tested
+# to exist. Blog post slugs (/post/<slug>) are preserved unchanged at
+# migration time and so are not listed one by one here.
+redirects:
+  - from: /home
+    to: /
+  - from: /equipment
+    to: /shop/#starter-kit
+  - from: /more
+    to: /about-contact/
+  - from: /mead
+    to: /services/#mead
+  - from: /bees-worldwide
+    to: /learn/
+  - from: /equipment-supplies
+    to: /services/#brokerage
+  - from: /pollination-services
+    to: /services/#pollination
+  - from: /queen-rearing
+    to: /learn/#queen-rearing
+  - from: /contact
+    to: /about-contact/
+  - from: /blog
+    to: /learn/
+  - from: /service-page/bee-and-wasp-removal
+    to: /services/#removal
+  - from: /product-page/frame-grip-with-rounded-handle
+    to: /shop/
+  - from: /product-page/8-way-excape
+    to: /shop/

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap section page-head">
+  <p class="eyebrow">Help, in person</p>
+  <h1>Services</h1>
+  <p class="lede">
+    Removal, pollination, inspection, and straight answers &mdash; serving
+    {{ site.service_area }}. The fastest way to start any of these is a
+    phone call: <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>.
+  </p>
+</section>
+
+<section class="wrap section" id="removal">
+  <h2>Swarm, bee &amp; wasp removal</h2>
+  <p>
+    A swarm clustered on a branch is usually docile and temporary &mdash;
+    and very catchable. Bees established in a wall, wasps under the eaves,
+    yellow jackets in the ceiling: each needs a different approach, and
+    none of them starts with a can of spray. Honey bee colonies can often
+    be relocated alive to an apiary instead of killed.
+  </p>
+  <p>
+    Local reviewers consistently report answered phones and fast
+    response &mdash; same-day, sometimes within the hour. Call
+    <a href="{{ site.phone_href }}">{{ site.phone_display }}</a> and
+    describe what you see: where it is, how high, how long it has been
+    there, and whether anyone is allergic. A photo helps if you can take
+    one safely from a distance.
+  </p>
+</section>
+
+<section class="wrap section" id="pollination">
+  <h2>Pollination services</h2>
+  <p>
+    Strong colonies, placed where crops need them, when bloom needs them.
+    Growers: tell us the crop, acreage, location, and bloom window, and
+    we&rsquo;ll talk hive numbers and timing.
+  </p>
+</section>
+
+<section class="wrap section" id="brokerage">
+  <h2>Hive leasing &amp; brokerage</h2>
+  <p>
+    We lease and broker hives for pollination at scale, including almond
+    pollination placement. To join the waitlist, send your business name,
+    contact, address, phone, email, and the number of hives you need via
+    the <a href="/about-contact/">contact page</a> or by phone.
+  </p>
+</section>
+
+<section class="wrap section" id="inspection">
+  <h2>Inspection, consulting &amp; classes</h2>
+  <p>
+    Jim is a {{ site.credential | lower }} in Ohio and has helped new
+    beekeepers set up, inspect, and troubleshoot colonies for years.
+    First-hive planning, queen-rearing questions, mite and beetle
+    problems, or a second pair of eyes on a struggling colony &mdash;
+    ask. Beginner classes run seasonally; call for dates.
+  </p>
+</section>
+
+<section class="wrap section" id="mead">
+  <h2>Mead &amp; honey products</h2>
+  <p>
+    Honey wine has a long history, and ours starts with our own hives.
+    Honey, jam, soap, and candles from the apiary appear as the season
+    produces them &mdash; ask what&rsquo;s on the shelf when you call.
+  </p>
+</section>
+{% endblock %}

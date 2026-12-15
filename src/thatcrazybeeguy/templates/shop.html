@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap section page-head">
+  <p class="eyebrow">Gear &amp; hives</p>
+  <h1>Shop</h1>
+  <p class="lede">
+    Hives, starter kits, and extractors from Springfield, Ohio. To order,
+    call <a href="{{ site.phone_href }}">{{ site.phone_display }}</a> or
+    email <a href="mailto:{{ site.email }}">{{ site.email }}</a> &mdash;
+    online checkout arrives with the full launch. Prices in this preview
+    are pending Jim&rsquo;s confirmation.
+  </p>
+</section>
+
+{% for category, heading in [('equipment', 'Starter equipment'),
+                             ('hives', 'Hives'),
+                             ('extractors', 'Extractors')] %}
+<section class="wrap section">
+  <h2>{{ heading }}</h2>
+  <div class="cards">
+    {% for product in products if product.category == category %}
+    <article class="card" id="{{ product.id }}">
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.blurb }}</p>
+      <p class="card-price">
+        {{ product.price | money }} <span>{{ product.unit }}</span>
+      </p>
+      <p class="card-note">
+        {% if product.fulfillment == 'pickup-or-ship' %}
+        Pickup or shipped (shipping at cost)
+        {% elif product.fulfillment == 'pickup' %}
+        Pickup in Springfield
+        {% else %}
+        {{ product.fulfillment }}
+        {% endif %}
+      </p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="wrap section">
+  <h2>3-B&rsquo;s products &amp; the small stuff</h2>
+  <p>
+    3-B&rsquo;s is our own line: swarm lure for catching swarms the easy
+    way, plus honey and hive products as the season allows. Feeders, frame
+    grips, queen catchers and marking tubes, grafting tools, and the rest
+    of the small gear beekeepers actually lose in the grass &mdash; ask
+    and we&rsquo;ll set it aside for pickup.
+  </p>
+  <p>
+    Looking for bees to put in that hive?
+    <a href="/bees-preorder/">Pre-order spring nucs and packages</a>.
+  </p>
+</section>
+{% endblock %}

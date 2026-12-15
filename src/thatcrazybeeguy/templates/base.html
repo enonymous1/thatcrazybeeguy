@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ title }}</title>
+<script>
+(function () {
+  var mode = "auto";
+  try { mode = localStorage.getItem("tcbg-theme") || "auto"; } catch (e) {}
+  if (["light", "dark", "auto"].indexOf(mode) === -1) { mode = "auto"; }
+  var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.themeMode = mode;
+  document.documentElement.dataset.theme =
+    mode === "auto" ? (dark ? "dark" : "light") : mode;
+})();
+</script>
+<link rel="icon" href="{{ asset_url('favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ asset_url('css/site.css') }}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="preview-banner" role="note">
+  Preview for Jim&rsquo;s review &mdash; new site in progress. Prices are
+  pending his confirmation, and forms do not send yet. For anything urgent,
+  call <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>.
+</p>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img"
+           aria-label="Honeycomb mark">
+        <polygon points="24,3 42,13 42,35 24,45 6,35 6,13" class="hex-outer"/>
+        <polygon points="24,13 34,19 34,31 24,37 14,31 14,19" class="hex-inner"/>
+      </svg>
+      <span class="brand-text">That Crazy Bee Guy!<small>Springfield, Ohio &middot; since 2010</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="phone-link" href="{{ site.phone_href }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        {{ site.phone_display }}
+      </a>
+      <div class="theme-control">
+        <button type="button" class="theme-button" id="theme-button"
+                aria-haspopup="menu" aria-expanded="false"
+                aria-label="Color theme">
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g class="rays"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></g></svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg>
+          <svg class="theme-icon icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" class="auto-ring"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" class="auto-half"/></svg>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="menu" hidden>
+          <button type="button" role="menuitemradio" aria-checked="false"
+                  data-theme-choice="light">
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g class="rays"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></g></svg>
+            Light <span class="checkmark" aria-hidden="true">&#10003;</span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false"
+                  data-theme-choice="dark">
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg>
+            Dark <span class="checkmark" aria-hidden="true">&#10003;</span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false"
+                  data-theme-choice="auto">
+            <svg class="theme-icon icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" class="auto-ring"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" class="auto-half"/></svg>
+            Auto <span class="checkmark" aria-hidden="true">&#10003;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      {% for key, label, path in nav %}
+      <a href="{{ path }}"{% if key == active %} aria-current="page" class="active"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">That Crazy Bee Guy!</p>
+      <p>{{ site.address }}<br>
+      <a href="{{ site.phone_href }}">{{ site.phone_display }}</a> &middot;
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p>3-B&rsquo;s is our own line of products.</p>
+    </div>
+    <nav aria-label="Footer">
+      {% for key, label, path in nav %}
+      <a href="{{ path }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div>
+      <p>
+        <a href="{{ site.facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a> &middot;
+        <a href="{{ site.twitter }}" target="_blank" rel="noopener noreferrer">Twitter</a> &middot;
+        <a href="{{ site.bbb }}" target="_blank" rel="noopener noreferrer">BBB profile (A+)</a>
+      </p>
+      <p>&copy; {{ year }} That Crazy Bee Guy! &middot; {{ site.phone_display }}</p>
+    </div>
+  </div>
+</footer>
+<script src="{{ asset_url('js/site.js') }}" defer></script>
+</body>
+</html>

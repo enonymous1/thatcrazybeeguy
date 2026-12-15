@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap section page-head">
+  <p class="eyebrow">{{ catalog.season }}</p>
+  <h1>Bees &amp; pre-order</h1>
+  <p class="lede">
+    Reserve spring bees with a deposit of half; pay the balance at pickup.
+    Orders are filled in the order deposits are received, and supply is
+    limited &mdash; when the nucs and packages are spoken for, they&rsquo;re
+    gone for the season.
+  </p>
+</section>
+
+<section class="wrap section">
+  <h2>This season&rsquo;s bees</h2>
+  <div class="cards cards-bees">
+    {% for product in products if product.category == 'bees' %}
+    <article class="card" id="{{ product.id }}">
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.blurb }}</p>
+      <dl class="price-math">
+        <div><dt>Price</dt><dd>{{ product.price | money }} {{ product.unit }}</dd></div>
+        <div><dt>Deposit due now (half)</dt>
+             <dd>{{ product.deposit_amount | money }}</dd></div>
+        <div><dt>Balance at pickup</dt>
+             <dd>{{ (product.price - product.deposit_amount) | money }}</dd></div>
+      </dl>
+      <p class="card-note">Pickup only &mdash; live bees are not shipped.</p>
+    </article>
+    {% endfor %}
+  </div>
+  <p>
+    Need a hive or gear to put them in?
+    <a href="/shop/#starter-kit">Starter kits</a> and
+    <a href="/shop/#hive-4-box-pine">complete hives</a> are in the shop,
+    and Jim will happily talk through what a first setup actually needs
+    before you buy anything.
+  </p>
+</section>
+
+<section class="wrap section split">
+  <div>
+    <h2>How pickup works</h2>
+    <ol class="steps">
+      <li><strong>Reserve.</strong> Send the form below (or call
+        <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>) and
+        pay the half deposit. Your place in line is set by when the
+        deposit arrives.</li>
+      <li><strong>Wait for the call.</strong> Bees are ready when weather
+        and colonies say so &mdash; expected March&ndash;April. Jim calls
+        you with pickup windows; a phone number we can reach is required.</li>
+      <li><strong>Pick up.</strong> Pickup in Springfield, with meeting
+        places in other areas to be confirmed with Jim. Bring the balance
+        and a way to secure the nuc or package for the drive home.</li>
+    </ol>
+    <p class="tbc">
+      Pickup windows and any additional meeting places are
+      <strong>to be confirmed with Jim</strong> for this season.
+    </p>
+  </div>
+  <div class="terms-card">
+    <h2>Terms, plainly</h2>
+    <ul>
+      <li>Half down reserves your bees; half is due at pickup.</li>
+      <li>Nucs and packages are <strong>pickup only</strong>, never shipped.</li>
+      <li><strong>No refunds on bees.</strong> If you order, plan to pick
+        up when they are ready &mdash; live colonies can&rsquo;t sit
+        waiting.</li>
+      <li>Readiness depends on weather; dates are estimates, and you will
+        be called in advance.</li>
+      <li>Questions before ordering are welcome &mdash; ask first, order
+        second.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Reserve your bees</h2>
+  <p>
+    About two minutes. We only ask for what pickup requires: who you are,
+    how to reach you, and what you want.
+  </p>
+  <form id="preorder-form" class="order-form" data-preview-form="pre-order"
+        novalidate>
+    <div class="field">
+      <label for="po-name">Your name</label>
+      <input id="po-name" name="name" type="text" required
+             autocomplete="name">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="po-phone">Phone (required &mdash; pickup is arranged
+          by phone)</label>
+        <input id="po-phone" name="phone" type="tel" required
+               autocomplete="tel" inputmode="tel">
+      </div>
+      <div class="field">
+        <label for="po-email">Email</label>
+        <input id="po-email" name="email" type="email" required
+               autocomplete="email">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="po-product">Bees</label>
+        <select id="po-product" name="product" required>
+          {% for product in products if product.category == 'bees' %}
+          <option value="{{ product.id }}"
+                  data-price="{{ product.price }}"
+                  data-deposit="{{ product.deposit_amount }}">
+            {{ product.name }} &mdash; {{ product.price | money }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="po-quantity">Quantity</label>
+        <input id="po-quantity" name="quantity" type="number" min="1"
+               max="50" step="1" value="1" required inputmode="numeric">
+      </div>
+    </div>
+    <div class="field">
+      <label for="po-pickup">Pickup preference</label>
+      <select id="po-pickup" name="pickup" required>
+        <option value="springfield">Springfield pickup</option>
+        <option value="meeting-place">Another meeting place (to confirm)</option>
+        <option value="call-me">Not sure &mdash; call me</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="po-notes">Anything Jim should know? (optional)</label>
+      <textarea id="po-notes" name="notes" rows="3"></textarea>
+    </div>
+    <p class="deposit-estimate" id="deposit-estimate" aria-live="polite"></p>
+    <div class="field field-check">
+      <input id="po-terms" name="terms" type="checkbox" required>
+      <label for="po-terms">
+        I understand: half down, half at pickup; bees are pickup only;
+        there are no refunds on bees; and I will be called when they are
+        ready.
+      </label>
+    </div>
+    <button class="button button-large" type="submit">
+      Request reservation
+    </button>
+    <p class="form-note">
+      Preview: this form validates but does not send yet, and no payment
+      is taken. To reserve today, call
+      <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>.
+    </p>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+  <p class="printable-note">
+    Prefer paper? A printable pre-order form generated from this same
+    price list will be available here at launch &mdash; one price list,
+    everywhere, so the form and the site can never disagree.
+  </p>
+</section>
+{% endblock %}

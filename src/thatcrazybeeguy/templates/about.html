@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap section page-head">
+  <p class="eyebrow">About &amp; contact</p>
+  <h1>Meet Jim Lyons, That Crazy Bee Guy</h1>
+  <p class="lede">
+    Beekeeping supplies, equipment, and support from Springfield, Ohio,
+    since 2010 &mdash; plus the bees themselves, raised for Ohio springs.
+  </p>
+</section>
+
+<section class="wrap section split">
+  <div>
+    <h2>It&rsquo;s our time to make things better for the honeybees</h2>
+    <p>
+      Jim doesn&rsquo;t claim to know everything about honeybees. What he
+      knows is how to help them &mdash; by getting you to help them too.
+      Learn, buy, or get involved: take some time, get to know what you
+      might want or need, and ask questions. It is not hard to do
+      something.
+    </p>
+    <p>
+      As a {{ site.credential | lower }} in Ohio, Jim inspects colonies
+      around the Miami Valley and helps area beekeepers keep theirs
+      buzzing, alongside conservation work for honey bees in Ohio and
+      Texas. The business has been BBB-accredited since 2020 with an
+      A+ rating.
+    </p>
+    <p>
+      <a href="{{ site.bbb }}" target="_blank" rel="noopener noreferrer">
+        BBB profile</a> &middot;
+      <a href="{{ site.facebook }}" target="_blank"
+         rel="noopener noreferrer">Facebook</a> &middot;
+      <a href="{{ site.twitter }}" target="_blank"
+         rel="noopener noreferrer">Twitter</a>
+    </p>
+  </div>
+  <div class="visit-card">
+    <h2>Contact</h2>
+    <p><strong>That Crazy Bee Guy!</strong><br>{{ site.address }}</p>
+    <p>
+      <a href="{{ site.phone_href }}">{{ site.phone_display }}</a><br>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </p>
+    <p>Hours: {{ site.hours }}</p>
+    <p>Serving {{ site.service_area }}.</p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Send a message</h2>
+  <form class="order-form" data-preview-form="contact" novalidate>
+    <div class="field">
+      <label for="ct-name">Your name</label>
+      <input id="ct-name" name="name" type="text" required
+             autocomplete="name">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="ct-email">Email</label>
+        <input id="ct-email" name="email" type="email" required
+               autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="ct-phone">Phone (optional)</label>
+        <input id="ct-phone" name="phone" type="tel" autocomplete="tel"
+               inputmode="tel">
+      </div>
+    </div>
+    <div class="field">
+      <label for="ct-message">Message</label>
+      <textarea id="ct-message" name="message" rows="4" required></textarea>
+    </div>
+    <button class="button button-large" type="submit">Send message</button>
+    <p class="form-note">
+      Preview: this form does not send yet. Email
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call
+      <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>.
+    </p>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+{% endblock %}
