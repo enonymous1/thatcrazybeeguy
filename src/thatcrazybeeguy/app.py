@@ -7,6 +7,7 @@ Prices render only from data/catalog.yaml (guard-tested).
 import argparse
 import datetime
 import os
+import re
 import socket
 from pathlib import Path
 
@@ -79,9 +80,9 @@ def create_app():
             "by_id": by_id,
             "version": __version__,
             "year": datetime.date.today().year,
-            "asset_url": lambda filename: (
-                url_for("static", filename=filename) + f"?v={__version__}"
-            ),
+            # v goes through url_for so Frozen-Flask's relative-URL and
+            # base-prefix rewriting sees the whole asset URL.
+            "asset_url": lambda filename: url_for("static", filename=filename, v=__version__),
         }
 
     def page(template, active, title, description):
@@ -144,36 +145,77 @@ def create_app():
             "Meet Jim Lyons, That Crazy Bee Guy! of Springfield, Ohio, and get in touch.",
         )
 
+    @app.route("/404.html")
+    def not_found_page():
+        # Frozen to 404.html so GitHub Pages can serve it for unknown
+        # paths; the errorhandler below covers the local dev server.
+        return page(
+            "404.html",
+            "",
+            "Page not found | That Crazy Bee Guy!",
+            "That page could not be found.",
+        )
+
     @app.errorhandler(404)
     def not_found(_error):
-        return (
-            page(
-                "404.html",
-                "",
-                "Page not found | That Crazy Bee Guy!",
-                "That page could not be found.",
-            ),
-            404,
-        )
+        return (not_found_page(), 404)
 
     return app
 
 
-def freeze(out_dir):
+# Demo hygiene: the public preview carries unconfirmed prices, so the
+# frozen output asks search engines to stay away (the noindex meta in
+# base.html is the other half). Both come off at real launch.
+ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
+
+
+def freeze(out_dir, base=None):
+    """Freeze the site to static HTML.
+
+    Without ``base`` URLs are relative, so the output works served from
+    a local root or any subpath. With ``base`` (e.g.
+    ``/thatcrazybeeguy/`` for the GitHub Pages project site) internal
+    URLs are prefixed with that subpath via Frozen-Flask's script-name
+    handling, which also keeps the custom 404 page's links correct at
+    any depth. All internal links go through ``url_for`` so both modes
+    cover nav, body links, and ``?v=`` assets alike.
+    """
     from flask_frozen import Freezer
 
     app = create_app()
-    app.config["FREEZER_DESTINATION"] = str(Path(out_dir).resolve())
-    app.config["FREEZER_RELATIVE_URLS"] = True
+    destination = Path(out_dir).resolve()
+    app.config["FREEZER_DESTINATION"] = str(destination)
+    if base:
+        if not (base.startswith("/") and base.endswith("/")):
+            raise ValueError(f"--base must look like /thatcrazybeeguy/, got {base!r}")
+        app.config["FREEZER_BASE_URL"] = f"http://localhost{base}"
+        app.config["FREEZER_RELATIVE_URLS"] = False
+    else:
+        app.config["FREEZER_RELATIVE_URLS"] = True
     freezer = Freezer(app)
 
     @freezer.register_generator
     def pages():
         for _key, _label, path in NAV:
             yield path
+        yield "/404.html"
 
     freezer.freeze()
-    return app.config["FREEZER_DESTINATION"]
+    if not base:
+        # Frozen-Flask's relative-URL rewrite skips URLs with query
+        # strings, which leaves the ?v= asset URLs root-absolute.
+        # Relativize what remains, by each page's depth, so the root
+        # build also works served from any subpath.
+        for html_file in destination.rglob("*.html"):
+            depth = len(html_file.relative_to(destination).parts) - 1
+            prefix = "../" * depth
+            html = html_file.read_text(encoding="utf-8")
+            html = re.sub(r'((?:href|src)=")/(?!/)', rf"\g<1>{prefix}", html)
+            html_file.write_text(html, encoding="utf-8")
+    (destination / "robots.txt").write_text(ROBOTS_TXT, encoding="utf-8")
+    # Stop GitHub Pages running the output through Jekyll.
+    (destination / ".nojekyll").write_text("", encoding="utf-8")
+    return str(destination)
 
 
 def serve(port=5000):
@@ -203,11 +245,17 @@ def main(argv=None):
     serve_parser.add_argument("--port", type=int, default=5000)
     freeze_parser = sub.add_parser("freeze", help="Build the static site")
     freeze_parser.add_argument("--out", default="build")
+    freeze_parser.add_argument(
+        "--base",
+        default=None,
+        help="URL subpath the frozen site will be served under, "
+        "e.g. /thatcrazybeeguy/ for GitHub Pages (default: relative URLs)",
+    )
     args = parser.parse_args(argv)
     if args.command == "serve":
         serve(args.port)
     else:
-        print(f"Frozen site written to {freeze(args.out)}")
+        print(f"Frozen site written to {freeze(args.out, base=args.base)}")
 
 
 if __name__ == "__main__":

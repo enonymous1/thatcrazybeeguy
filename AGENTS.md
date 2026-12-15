@@ -9,7 +9,8 @@ owner's confirmation, forms do not send, nothing is live.
 - Install: `python -m venv .venv && .venv/bin/pip install -e ".[dev]"`
   (Python >= 3.10)
 - Dev/run: `.venv/bin/thatcrazybeeguy serve` (next free port from 5000)
-- Build: `.venv/bin/thatcrazybeeguy freeze --out build`
+- Build: `.venv/bin/thatcrazybeeguy freeze --out build` (relative URLs);
+  Pages demo build adds `--base /thatcrazybeeguy/`
 - Test: `.venv/bin/pytest -q` ·
   Single test: `.venv/bin/pytest -q tests/test_site.py -k catalog`
 - Lint/format: `.venv/bin/ruff check --no-cache src tests` and
@@ -28,7 +29,11 @@ Always:
 - No external requests: no hotlinked images, fonts, or scripts. Visuals
   are inline SVG/CSS; fonts are system fonts.
 - Keep the preview banner and non-submitting form behavior until the
-  owner approves launch and a real form backend exists.
+  owner approves launch and a real form backend exists. The public
+  Pages demo also keeps noindex + robots disallow-all until launch.
+- Internal links go through `url_for` (never root-absolute literals),
+  so freeze `--base` and the relative root build both stay correct;
+  guard-tested in `tests/test_pages.py`.
 - Old Wix paths stay mapped in `data/redirects.yaml`; targets are
   guard-tested. Blog slugs (`/post/<slug>`) are preserved at migration.
 - Shipped CSS/JS carries `?v=<version>`; bump `__version__` and
@@ -49,4 +54,5 @@ Never:
 
 - `README.md` — status, commands, and undecided items; keep truthful.
 - `docs/workflows.md` — read before touching CI or Dependabot.
-- `.github/workflows/` — CI test workflow; no deploy workflow yet.
+- `.github/workflows/` — CI test workflow plus `pages.yml` (demo
+  deploy: validate → build → deploy, separate jobs).

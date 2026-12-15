@@ -25,7 +25,7 @@
       swarm or nest shows up where it shouldn&rsquo;t.
     </p>
     <p class="hero-ctas">
-      <a class="button" href="/bees-preorder/">Pre-order spring bees</a>
+      <a class="button" href="{{ url_for('preorder') }}">Pre-order spring bees</a>
       <a class="button button-secondary" href="{{ site.phone_href }}">
         Call {{ site.phone_display }}
       </a>
@@ -57,7 +57,7 @@
         Nucs from {{ by_id['nuc-5-frame'].price | money }},
         packages from {{ by_id['package-3lb'].price | money }}
       </p>
-      <a class="button" href="/bees-preorder/">See bees &amp; pre-order</a>
+      <a class="button" href="{{ url_for('preorder') }}">See bees &amp; pre-order</a>
     </article>
     <article class="door">
       <h3>Shop gear</h3>
@@ -69,7 +69,7 @@
         Starter kits from {{ by_id['starter-kit'].price | money }},
         complete hives from {{ by_id['hive-2-box'].price | money }}
       </p>
-      <a class="button" href="/shop/">Browse the shop</a>
+      <a class="button" href="{{ url_for('shop') }}">Browse the shop</a>
     </article>
     <article class="door door-urgent">
       <h3>Swarm or nest removal</h3>
@@ -95,7 +95,7 @@
       is due at pickup. Prices shown are pending Jim&rsquo;s confirmation
       in this preview.
     </p>
-    <a class="button" href="/bees-preorder/">Reserve your bees</a>
+    <a class="button" href="{{ url_for('preorder') }}">Reserve your bees</a>
   </div>
 </section>
 
@@ -113,9 +113,9 @@
       <p class="card-note">
         {{ product.deposit_amount | money }} deposit reserves yours
       </p>
-      <a href="/bees-preorder/">Pre-order</a>
+      <a href="{{ url_for('preorder') }}">Pre-order</a>
       {% else %}
-      <a href="/shop/#{{ product.id }}">See it in the shop</a>
+      <a href="{{ url_for('shop') }}#{{ product.id }}">See it in the shop</a>
       {% endif %}
     </article>
     {% endfor %}
@@ -135,7 +135,7 @@
     <p>
       <a href="{{ site.bbb }}" target="_blank" rel="noopener noreferrer">
         Read the BBB profile</a> or
-      <a href="/services/#removal">see how removal works</a>.
+      <a href="{{ url_for('services') }}#removal">see how removal works</a>.
     </p>
   </div>
   <div class="visit-card">
